@@ -1,0 +1,48 @@
+# 个人 Agent Skills 仓库
+
+遵循开放的 [Agent Skills](https://skills.sh/) 标准，兼容 Antigravity、Claude Code、Cursor、Codex、OpenCode、GitHub Copilot 等主流 AI 编程助手。
+
+## 已收录技能
+
+| 技能 | 说明 |
+| --- | --- |
+| [`git-commit-zh`](./skills/git-commit-zh/SKILL.md) | 分析改动并生成符合 Conventional Commits 规范的中文提交信息，提交前强制进行 Human-in-the-Loop 交互确认（提供按钮/选项），默认不自动 `git push` |
+
+### `git-commit-zh` 特性
+
+- **规范中文提交**：`type(scope)` 保持英文，摘要与正文强制使用简洁规范中文，末尾不加句号。
+- **Human-in-the-Loop 确认**：执行提交前展示分支、文件清单和完整提交信息，通过交互按钮/选项让用户选择「仅提交」「提交并推送」「修改提交信息」或「取消」。
+- **默认不自动 push**：仅在用户明确选择「提交并推送」时才执行 `git push`。
+- **安全护栏**：拦截 `.env`/密钥等敏感文件，检测 merge/rebase/cherry-pick/冲突状态，禁止强推、禁止擅自 `--no-verify` 或 `--amend`。
+- **跨 Shell 兼容**：使用多段 `-m` 参数，兼容 Windows PowerShell 与 Bash。
+
+## 安装与更新
+
+将仓库推送到 GitHub 后，将下方 `lanhaizhou` 替换为你的 GitHub 用户名：
+
+```bash
+# 全局安装本仓库的全部技能
+npx skills add lanhaizhou/skills -g
+
+# 仅安装 git-commit-zh
+npx skills add lanhaizhou/skills --skill git-commit-zh -g
+
+# 后续同步更新
+npx skills update
+```
+
+## 首次推送到 GitHub
+
+在 GitHub 上新建一个公开仓库（例如 `skills`），然后在 `e:\skills` 下执行：
+
+```bash
+git add .
+git commit -m "chore: 初始化个人 skills 仓库"
+git remote add origin https://github.com/lanhaizhou/skills.git
+git push -u origin main
+```
+
+## 致谢与协议
+
+- `git-commit-zh` 基于 [github/awesome-copilot](https://github.com/github/awesome-copilot) 的 `skills/git-commit` 改造。
+- 本仓库采用 [MIT License](./LICENSE)。
