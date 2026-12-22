@@ -6,14 +6,14 @@
 
 | 技能 | 说明 |
 | --- | --- |
-| [`git-commit-zh`](./skills/git-commit-zh/SKILL.md) | 分析改动并生成符合 Conventional Commits 规范的中文提交信息，提交前强制进行 Human-in-the-Loop 交互确认（提供按钮/选项），默认不自动 `git push` |
+| [`git-commit-zh`](./skills/git-commit-zh/SKILL.md) | 分析改动并生成符合 Conventional Commits 规范的中文提交信息，提交前强制进行 Human-in-the-Loop 交互确认（提供按钮/选项），默认不自动 `git push`，已明确要求推送时确认后直接提交并推送 |
 | [`mcd-mudanlou`](./skills/mcd-mudanlou/SKILL.md) | 牡丹楼大茶楼堂倌：将麦当劳官方 MCP 服务包装为广府茶楼“叹茶”体验，支持粤语黑话点餐、1+1 拼单省钱、热气监控与复古粤语水单生成 |
 
 ### `git-commit-zh` 特性
 
 - **规范中文提交**：`type(scope)` 保持英文，摘要与正文强制使用简洁规范中文，末尾不加句号。
-- **Human-in-the-Loop 确认**：执行提交前展示分支、文件清单和完整提交信息，通过交互按钮/选项让用户选择「仅提交」「提交并推送」「修改提交信息」或「取消」。
-- **默认不自动 push**：仅在用户明确选择「提交并推送」时才执行 `git push`。
+- **Human-in-the-Loop 确认**：执行提交前展示分支、文件清单、完整提交信息和推送安排，通过交互按钮/选项让用户确认；选项随用户意图调整（已要求推送时默认「确认提交并推送」，未提及时默认「仅提交」，明确禁止推送时不提供推送选项）。
+- **默认不自动 push，授权后不重复询问**：未提及推送时仅执行 `git commit`；用户已明确要求推送时，确认提交内容后直接 `git commit` + `git push`，不再询问是否推送。
 - **安全护栏**：拦截 `.env`/密钥等敏感文件，检测 merge/rebase/cherry-pick/冲突状态，禁止强推、禁止擅自 `--no-verify` 或 `--amend`。
 - **跨 Shell 兼容**：使用多段 `-m` 参数，兼容 Windows PowerShell 与 Bash。
 
